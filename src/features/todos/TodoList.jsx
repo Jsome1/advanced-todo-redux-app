@@ -1,106 +1,100 @@
-import { useState, useMemo } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import { deleteTodo, toggleTodo } from './todosSlice'
-import TodoFilters from './TodoFilters'
+import React, { useMemo } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { toggleTodo, deleteTodo } from "./todosSlice";
+import { translations } from "../../constants/translations";
 
-function TodoList() {
-  const todos = useSelector((state) => state.todos.items)
-  const dispatch = useDispatch()
+export default function TodoList() {
+  const dispatch = useDispatch();
+  const { items, filter, searchQuery, lang } = useSelector((state) => state.todos);
+  const t = translations[lang || "ka"];
 
-  const [searchTerm, setSearchTerm] = useState('')
-  const [statusFilter, setStatusFilter] = useState('all')
+  const priorityWeight = { high: 3, medium: 2, low: 1 };
 
-  const filteredTodos = useMemo(() => {
-    const priorityOrder = { high: 1, medium: 2, low: 3 }
+  const filteredAndSortedTodos = useMemo(() => {
+    return items
+      .filter((todo) => {
+        const matchesFilter =
+          filter === "all" ||
+          (filter === "completed" && todo.completed) ||
+          (filter === "pending" && !todo.completed);
 
-    const result = todos.filter((todo) => {
-      const matchesSearch = todo.title.toLowerCase().includes(searchTerm.toLowerCase())
-      
-      if (statusFilter === 'active') {
-        return matchesSearch && !todo.completed
-      }
-      if (statusFilter === 'completed') {
-        return matchesSearch && todo.completed
-      }
-      
-      return matchesSearch
-    })
+        const matchesSearch = todo.text
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase());
 
-    return result.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority])
-  }, [todos, searchTerm, statusFilter])
+        return matchesFilter && matchesSearch;
+      })
+      .sort((a, b) => priorityWeight[b.priority] - priorityWeight[a.priority]);
+  }, [items, filter, searchQuery]);
 
-  if (todos.length === 0) {
+  const getPriorityBadgeColor = (p) => {
+    switch (p) {
+      case "high": return "bg-rose-50 text-rose-600 border-rose-100";
+      case "medium": return "bg-amber-50 text-amber-600 border-amber-100";
+      case "low": return "bg-emerald-50 text-emerald-600 border-emerald-100";
+      default: return "bg-slate-50 text-slate-600";
+    }
+  };
+
+  if (filteredAndSortedTodos.length === 0) {
     return (
-      <div className="text-center py-6">
-        <p className="text-sm text-gray-400">დავალებები არ არის ნაპოვნი.</p>
+      <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-slate-200">
+        <p className="text-sm text-slate-400 font-medium">{t.noTasks}</p>
       </div>
-    )
-  }
-
-  const priorityColors = {
-    low: 'bg-green-50 text-green-700 border-green-100',
-    medium: 'bg-amber-50 text-amber-700 border-amber-100',
-    high: 'bg-rose-50 text-rose-700 border-rose-100',
+    );
   }
 
   return (
-    <div className="space-y-6 pt-2">
-      <TodoFilters
-        searchTerm={searchTerm}
-        setSearchTerm={setSearchTerm}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
-      />
-      
-      <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1">
-        {filteredTodos.length === 0 ? (
-          <p className="text-center text-sm text-gray-400 py-4">ასეთი დავალება არ არსებობს.</p>
-        ) : (
-          filteredTodos.map((todo) => (
-            <div 
-              key={todo.id} 
-              className={`p-4 rounded-xl border border-gray-100 transition-all bg-white ${
-                todo.completed ? 'opacity-60' : 'hover:border-gray-200 shadow-xs'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1 flex-1 min-w-0">
-                  <h3 className={`text-sm font-medium text-gray-900 break-words ${todo.completed ? 'line-through text-gray-400' : ''}`}>
-                    {todo.title}
-                  </h3>
-                  {todo.description && (
-                    <p className={`text-xs text-gray-500 break-words ${todo.completed ? 'line-through text-gray-400' : ''}`}>
-                      {todo.description}
-                    </p>
-                  )}
-                </div>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${priorityColors[todo.priority]}`}>
-                  {todo.priority === 'low' ? 'დაბალი' : todo.priority === 'medium' ? 'საშუალო' : 'მაღალი'}
-                </span>
-              </div>
-              
-              <div className="flex items-center justify-end gap-3 mt-4 pt-3 border-t border-gray-50">
-                <button 
-                  onClick={() => dispatch(toggleTodo(todo.id))}
-                  className={`text-xs font-medium cursor-pointer transition-colors ${
-                    todo.completed ? 'text-gray-500 hover:text-gray-700' : 'text-indigo-600 hover:text-indigo-800'
+    <div className="space-y-2.5">
+      {filteredAndSortedTodos.map((todo) => (
+        <div
+          key={todo.id}
+          className={`flex items-start justify-between p-4 bg-white rounded-2xl border transition-all ${
+            todo.completed ? "border-slate-100 bg-slate-50/50" : "border-slate-100 hover:border-slate-200/80 shadow-sm"
+          }`}
+        >
+          <div className="flex items-start gap-3.5 flex-1 min-w-0 mt-0.5">
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => dispatch(toggleTodo(todo.id))}
+              className="w-4 h-4 rounded-md border-slate-300 text-indigo-600 focus:ring-indigo-500/20 mt-1 cursor-pointer"
+            />
+            <div className="flex-1 min-w-0">
+              <span
+                className={`text-sm font-medium block truncate ${
+                  todo.completed ? "line-through text-slate-400" : "text-slate-700"
+                }`}
+              >
+                {todo.text}
+              </span>
+              {todo.description && (
+                <span
+                  className={`text-xs block mt-0.5 break-words ${
+                    todo.completed ? "line-through text-slate-300" : "text-slate-400"
                   }`}
                 >
-                  {todo.completed ? 'გააქტიურება' : 'შესრულება'}
-                </button>
-                <button 
-                  onClick={() => dispatch(deleteTodo(todo.id))}
-                  className="text-xs font-medium text-rose-600 hover:text-rose-800 cursor-pointer transition-colors"
-                >
-                  წაშლა
-                </button>
-              </div>
+                  {todo.description}
+                </span>
+              )}
             </div>
-          ))
-        )}
-      </div>
-    </div>
-  )
-}
+          </div>
 
-export default TodoList
+          <div className="flex items-center gap-3 ml-4 shrink-0">
+            <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border ${getPriorityBadgeColor(todo.priority)}`}>
+              {t[todo.priority]}
+            </span>
+            <button
+              onClick={() => dispatch(deleteTodo(todo.id))}
+              className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

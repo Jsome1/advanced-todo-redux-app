@@ -1,23 +1,40 @@
-import TodoForm from './features/todos/TodoForm'
-import TodoList from './features/todos/TodoList'
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setLanguage } from "./features/todos/todosSlice";
+import TodoForm from "./features/todos/TodoForm";
+import TodoFilters from "./features/todos/TodoFilters";
+import TodoList from "./features/todos/TodoList";
 
-function App() {
+export default function App() {
+  const dispatch = useDispatch();
+  const lang = useSelector((state) => state.todos.lang || "ka");
+
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 flex justify-center">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-8">
-        <header className="text-center">
-          <h1 className="text-2xl font-semibold text-gray-900 tracking-tight">
-            პროდუქტიულობა
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            მართე შენი დავალებები და ჩანაწერები
-          </p>
-        </header>
+    <div className="min-h-screen bg-slate-50 py-12 px-4 relative">
+      <div className="absolute top-6 right-6 flex bg-white p-1 rounded-xl border border-slate-100 shadow-sm z-50 text-xs font-semibold">
+        <button
+          onClick={() => dispatch(setLanguage("ka"))}
+          className={`px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+            lang === "ka" ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600"
+          }`}
+        >
+          GE
+        </button>
+        <button
+          onClick={() => dispatch(setLanguage("en"))}
+          className={`px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+            lang === "en" ? "bg-slate-100 text-slate-800" : "text-slate-400 hover:text-slate-600"
+          }`}
+        >
+          EN
+        </button>
+      </div>
+
+      <div className="max-w-md mx-auto">
         <TodoForm />
+        <TodoFilters />
         <TodoList />
       </div>
     </div>
-  )
+  );
 }
-
-export default App
