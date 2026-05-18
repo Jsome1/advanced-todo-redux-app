@@ -13,7 +13,14 @@ export const translations = {
     noTasks: "No tasks found.",
     all: "All",
     completed: "Completed",
-    pending: "Pending"
+    pending: "Pending",
+    totalTasks: "Total",
+    doneTasks: "Completed",
+    progress: "Progress",
+    dueDateLabel: "Due Date:",
+    noDate: "No deadline",
+    today: "Today",
+    overdue: "Overdue"
   },
   ka: {
     title: "პროდუქტიულობა",
@@ -29,6 +36,13 @@ export const translations = {
     noTasks: "დავალებები არ არის ნაპოვნი.",
     all: "ყველა",
     completed: "დასრულებული",
-    pending: "მიმდინარე"
+    pending: "მიმდინარე",
+    totalTasks: "სულ",
+    doneTasks: "შესრულებული",
+    progress: "პროგრესი",
+    dueDateLabel: "ვადა:",
+    noDate: "ვადის გარეშე",
+    today: "დღეს",
+    overdue: "ვადაგადაცილებული"
   }
 };

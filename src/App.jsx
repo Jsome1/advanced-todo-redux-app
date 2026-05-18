@@ -2,6 +2,7 @@ import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setLanguage } from "./features/todos/todosSlice";
 import TodoForm from "./features/todos/TodoForm";
+import TodoStats from "./features/todos/TodoStats";
 import TodoFilters from "./features/todos/TodoFilters";
 import TodoList from "./features/todos/TodoList";
 
@@ -32,6 +33,7 @@ export default function App() {
 
       <div className="max-w-md mx-auto">
         <TodoForm />
+        <TodoStats />
         <TodoFilters />
         <TodoList />
       </div>

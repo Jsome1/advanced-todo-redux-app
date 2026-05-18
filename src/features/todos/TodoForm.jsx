@@ -7,6 +7,7 @@ export default function TodoForm() {
   const [text, setText] = useState("");
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("medium");
+  const [dueDate, setDueDate] = useState("");
   
   const dispatch = useDispatch();
   const lang = useSelector((state) => state.todos.lang || "ka");
@@ -22,12 +23,15 @@ export default function TodoForm() {
         text: text.trim(),
         description: description.trim(),
         priority,
+        dueDate,
         completed: false,
         createdAt: new Date().toISOString(),
       })
     );
     setText("");
     setDescription("");
+    setPriority("medium");
+    setDueDate("");
   };
 
   return (
@@ -52,17 +56,29 @@ export default function TodoForm() {
           className="w-full px-4 py-3 rounded-2xl border border-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 text-sm transition-all bg-white resize-none"
         />
         
-        <div className="flex items-center justify-between p-3 bg-white rounded-2xl border border-slate-100 shadow-sm text-sm text-slate-500">
-          <span>{t.priorityLabel}</span>
-          <select
-            value={priority}
-            onChange={(e) => setPriority(e.target.value)}
-            className="bg-transparent text-slate-700 font-medium focus:outline-none cursor-pointer"
-          >
-            <option value="high">{t.high}</option>
-            <option value="medium">{t.medium}</option>
-            <option value="low">{t.low}</option>
-          </select>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="flex items-center justify-between p-3 bg-white rounded-2xl border border-slate-100 shadow-sm text-sm text-slate-500">
+            <span className="text-xs shrink-0 mr-1">{t.priorityLabel}</span>
+            <select
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+              className="bg-transparent text-slate-700 font-medium focus:outline-none cursor-pointer text-xs"
+            >
+              <option value="high">{t.high}</option>
+              <option value="medium">{t.medium}</option>
+              <option value="low">{t.low}</option>
+            </select>
+          </div>
+
+          <div className="flex items-center justify-between p-3 bg-white rounded-2xl border border-slate-100 shadow-sm text-sm text-slate-500">
+            <span className="text-xs shrink-0 mr-1">{t.dueDateLabel}</span>
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+              className="bg-transparent text-slate-700 font-medium focus:outline-none cursor-pointer text-xs uppercase"
+            />
+          </div>
         </div>
 
         <button

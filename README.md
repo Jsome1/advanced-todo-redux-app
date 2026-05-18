@@ -1,12 +1,14 @@
 # 🚀 Advanced Task & Note Manager (Redux Toolkit & Tailwind CSS v4)
 
-A modern, high-performance productivity application built with React, Redux Toolkit, and the latest Tailwind CSS v4. This project focuses on efficient global state management, multi-language support, data persistence, and a premium "Modern & Clean" UI/UX design.
+A modern, high-performance productivity application built with React, Redux Toolkit, and the latest Tailwind CSS v4. This project focuses on efficient global state management, multi-language support, data analytics, and a premium "Modern & Clean" UI/UX design.
 
 🔗 **Live Demo:** [advanced-todo-redux-app.vercel.app](https://advanced-todo-redux-app.vercel.app/)
 
 ## ✨ Features
 
-- **Global State Management:** Full CRUD lifecycle of tasks (adding titles, descriptions, deleting, and toggling status) managed centrally using Redux Toolkit slices.
+- **Global State Management:** Full CRUD lifecycle of tasks (adding titles, descriptions, priorities, deadlines, deleting, and toggling status) managed centrally using Redux Toolkit slices.
+- **Task Analytics & Progress:** Features a dynamic stats panel that calculates total tasks, completed counts, and completion percentage with an animated progress bar.
+- **Smart Deadline Tracking (Due Dates):** Supports specific due dates for tasks, automatically flagging and styling items as "Today" or "Overdue" based on real-time date comparisons.
 - **Multi-Language Support (i18n):** Features a custom, lightweight language switcher (GE / EN) powered by Redux state, avoiding heavy third-party dependencies.
 - **Data Persistence (Local Storage):** Automatically syncs and persists both the task list and the active language preference to the browser's Local Storage.
 - **Optimized Performance:** Real-time search and status filtering are optimized using the `useMemo` hook to prevent unnecessary component re-renders.
