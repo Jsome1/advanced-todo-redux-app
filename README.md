@@ -1,31 +1,54 @@
-# 🚀 Advanced Task & Note Manager (Redux Toolkit & Tailwind CSS v4)
+# 🚀 Advanced Task & Note Manager
 
-A modern, high-performance productivity application built with React, Redux Toolkit, and the latest Tailwind CSS v4. This project focuses on efficient global state management, multi-language support, data analytics, and a premium "Modern & Clean" UI/UX design.
+A modern productivity web app built with **React, Redux Toolkit, and Tailwind CSS v4**, focused on real-world state management, task automation, and clean UI/UX design.
 
-🔗 **Live Demo:** [advanced-todo-redux-app.vercel.app](https://advanced-todo-redux-app.vercel.app/)
+---
 
-## ✨ Features
+## 🔗 Live Demo
+https://advanced-todo-redux-app.vercel.app
 
-- **Global State Management:** Full CRUD lifecycle of tasks (adding titles, descriptions, priorities, deadlines, deleting, and toggling status) managed centrally using Redux Toolkit slices.
-- **Task Analytics & Progress:** Features a dynamic stats panel that calculates total tasks, completed counts, and completion percentage with an animated progress bar.
-- **Smart Deadline Tracking (Due Dates):** Supports specific due dates for tasks, automatically flagging and styling items as "Today" or "Overdue" based on real-time date comparisons.
-- **Multi-Language Support (i18n):** Features a custom, lightweight language switcher (GE / EN) powered by Redux state, avoiding heavy third-party dependencies.
-- **Data Persistence (Local Storage):** Automatically syncs and persists both the task list and the active language preference to the browser's Local Storage.
-- **Optimized Performance:** Real-time search and status filtering are optimized using the `useMemo` hook to prevent unnecessary component re-renders.
-- **Smart Automatic Sorting:** Tasks are dynamically sorted based on their priority levels (**High ➡️ Medium ➡️ Low**), ensuring critical items always stay at the top.
-- **Modern & Minimalist UI:** Built with Tailwind CSS v4 featuring sleek layouts, smooth transitions, soft shadow cards, and responsive design tailored for all device sizes.
+---
 
-## 🛠️ Tech Stack
+## ✨ Key Features
 
-- **Frontend Framework:** React (Vite environment)
-- **State Management:** Redux Toolkit (`@reduxjs/toolkit`)
-- **Styling & Compilation:** Tailwind CSS v4 + PostCSS
-- **Identifiers:** Native Crypto UUID API
+- 📌 Full CRUD task management (Create, Read, Update, Delete)
+- 📊 Live analytics dashboard (completion rate, total tasks)
+- ⏰ Smart due-date system (Today / Overdue detection)
+- 🌍 Multi-language support (EN / GE)
+- 💾 Local storage persistence (data + language saved automatically)
+- ⚡ Optimized rendering with useMemo
+- 🎯 Priority-based auto sorting (High → Low)
+- 🎨 Responsive modern UI with Tailwind CSS v4
 
-## 🚀 Getting Started
+---
 
-Follow these steps to run the project locally:
+## 🛠 Tech Stack
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Jsome1/advanced-todo-redux-app.git](https://github.com/Jsome1/advanced-todo-redux-app.git)
+- React (Vite)
+- Redux Toolkit
+- Tailwind CSS v4
+- JavaScript (ES6+)
+
+---
+
+## 🎯 What I Learned
+
+This project helped me improve:
+
+- Advanced state management with Redux Toolkit
+- Scalable React architecture
+- Real-world UI/UX patterns
+- Performance optimization techniques
+
+---
+
+## 📸 Preview
+
+<img width="1919" height="859" alt="Screenshot 2026-06-16 215304" src="https://github.com/user-attachments/assets/598fea38-1352-46c6-8621-956398b1b042" />
+
+
+---
+
+## 📌 Purpose
+
+Built as a portfolio project to demonstrate production-level React development skills.
